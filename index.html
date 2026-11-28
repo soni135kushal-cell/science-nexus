@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -766,7 +766,285 @@ td { background: #ffffff06; }
   }
 }
 
+
+/* =================================
+   AETHERFORGE CLEAN DARK UI FIX
+================================= */
+
+/* Remove unwanted browser button appearance */
+#aetherforgeOverlay button {
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Fix chat history action buttons */
+#previous-chats-list button {
+  background-color: transparent !important;
+  border: none !important;
+  outline: none;
+  box-shadow: none !important;
+  color: #a5b4c8;
+  padding: 5px;
+  border-radius: 9px;
+}
+
+#previous-chats-list button:hover {
+  background-color: rgba(34, 211, 238, 0.12) !important;
+  color: #67e8f9;
+}
+
+/* Fix three-dot dropdown menu */
+#three-dot-menu {
+  background: #151a28 !important;
+  border: 1px solid rgba(100, 116, 139, 0.18) !important;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.45) !important;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Remove white backgrounds from menu options */
+#three-dot-menu > button {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none;
+  color: #dbeafe !important;
+  min-height: 46px;
+}
+
+#three-dot-menu > button:hover {
+  background-color: rgba(34, 211, 238, 0.09) !important;
+}
+
+/* Make menu icons cleaner */
+#three-dot-menu > button span:first-child {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove unnecessary menu divider */
+#three-dot-menu .my-1 {
+  opacity: 0.25;
+}
+
+/* Clean chat composer */
+#aetherforgeOverlay #composer-box {
+  background: rgba(19, 22, 31, 0.96) !important;
+  border: 1px solid rgba(100, 116, 139, 0.16) !important;
+  box-shadow: none !important;
+  border-radius: 20px;
+}
+
+#aetherforgeOverlay #composer-box:focus-within {
+  border-color: rgba(34, 211, 238, 0.55) !important;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.08) !important;
+}
+
+/* Keep textarea completely clean */
+#aetherforgeOverlay #question-input {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #f8fafc;
+}
+
+/* Microphone button */
+#aetherforgeOverlay #voice-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #94a3b8;
+}
+
+/* Send button */
+#aetherforgeOverlay #send-question-btn {
+  border: none !important;
+  outline: none !important;
+  box-shadow: 0 4px 14px rgba(91, 70, 232, 0.25) !important;
+}
+
+/* Remove unnecessary focus outlines */
+#aetherforgeOverlay button:focus {
+  outline: none;
+}
+
+/* Keep keyboard accessibility */
+#aetherforgeOverlay button:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+
 </style>
+
+<!-- AetherForge original UI dependencies -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+      darkMode: 'class',
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            forge: {
+              bg: '#0d0f14',
+              surface: '#161922',
+              card: '#181b23',
+              border: '#262b38',
+              violet: '#5b46e8',
+              violetHover: '#4b37d6',
+              cyan: '#22d3ee',
+              sky: '#38bdf8',
+            }
+          }
+        }
+      }
+    };
+</script>
+<style id="aetherforge-original-styles">
+
+    :root {
+      --gx: 50%;
+      --gy: 20%;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+/* Interactive ambient mesh layer */
+    .ambient-mesh {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(420px circle at var(--gx) var(--gy), rgba(34, 211, 238, 0.16), transparent 65%),
+        radial-gradient(520px circle at 85% 12%, rgba(109, 93, 252, 0.22), transparent 60%),
+        radial-gradient(460px circle at 15% 88%, rgba(56, 189, 248, 0.11), transparent 65%);
+      transition: background 0.35s ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #262b38;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #363e52;
+    }
+
+    @keyframes forgeDotPulse {
+      0%, 80%, 100% {
+        transform: scale(0.75);
+        opacity: 0.4;
+      }
+      40% {
+        transform: scale(1.12);
+        opacity: 1;
+      }
+    }
+    .typing-dot:nth-child(1) { animation: forgeDotPulse 1.3s infinite ease-in-out 0s; }
+    .typing-dot:nth-child(2) { animation: forgeDotPulse 1.3s infinite ease-in-out 0.18s; }
+    .typing-dot:nth-child(3) { animation: forgeDotPulse 1.3s infinite ease-in-out 0.36s; }
+
+    .engine-prose p {
+      margin-bottom: 0.65rem;
+      line-height: 1.62;
+    }
+    .engine-prose p:last-child {
+      margin-bottom: 0;
+    }
+    .engine-prose strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .engine-prose ul, .engine-prose ol {
+      margin: 0.5rem 0 0.75rem 1.25rem;
+    }
+    .engine-prose ul {
+      list-style-type: disc;
+    }
+    .engine-prose ol {
+      list-style-type: decimal;
+    }
+    .engine-prose li {
+      margin-bottom: 0.35rem;
+      line-height: 1.55;
+    }
+    .engine-prose code:not(pre code) {
+      background: #232836;
+      color: #38bdf8;
+      padding: 0.15rem 0.42rem;
+      border-radius: 0.375rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+    }
+    .engine-prose h1, .engine-prose h2, .engine-prose h3 {
+      color: #f9fafb;
+      font-weight: 600;
+      margin-top: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+    .engine-prose h1 { font-size: 1.15rem; }
+    .engine-prose h2 { font-size: 1.05rem; }
+    .engine-prose h3 { font-size: 0.98rem; }
+  
+
+/* Science Nexus launch card */
+.forge-launch-card {
+  width: 100%; min-height: 190px; margin: 0 0 15px; padding: 22px;
+  position: relative; display: flex; align-items: center; overflow: hidden; isolation: isolate;
+  text-align: left; border-radius: 22px; border: 1px solid rgba(34,211,238,.55);
+  background: radial-gradient(ellipse at 82% 18%, rgba(34,211,238,.25), transparent 35%),
+    radial-gradient(ellipse at 15% 100%, rgba(124,58,237,.38), transparent 48%),
+    linear-gradient(120deg, #0b1022 0%, #171735 52%, #0b1d2b 100%);
+  box-shadow: 0 12px 30px rgba(0,0,0,.42), inset 0 0 32px rgba(34,211,238,.08);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.forge-launch-card:hover { transform: translateY(-3px); border-color: rgba(103,232,249,.95); box-shadow: 0 16px 38px rgba(0,0,0,.5), 0 0 24px rgba(34,211,238,.18); }
+.forge-launch-content { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 8px; }
+.forge-launch-kicker { color: #67e8f9; font-size: .62rem; letter-spacing: 2.1px; font-weight: 800; }
+.forge-launch-title { font-size: clamp(2rem, 8vw, 2.8rem); line-height: 1; font-weight: 950; letter-spacing: -.8px; background: linear-gradient(90deg, #fff 5%, #a5f3fc 48%, #c4b5fd 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.forge-launch-description { color: #d1d5db; font-size: .82rem; letter-spacing: .25px; }
+.forge-launch-cta { display: inline-flex; align-items: center; gap: 12px; width: fit-content; margin-top: 5px; padding: 9px 13px; border-radius: 10px; color: #ecfeff; background: linear-gradient(100deg, rgba(8,145,178,.35), rgba(91,70,232,.42)); border: 1px solid rgba(103,232,249,.38); font-size: .68rem; font-weight: 850; letter-spacing: 1.1px; }
+.forge-launch-emblem { position: absolute; right: 7%; top: 50%; transform: translateY(-50%); z-index: 1; font-size: clamp(4.5rem, 18vw, 7rem); opacity: .18; color: #67e8f9; filter: drop-shadow(0 0 22px #22d3ee); animation: forgeLaunchFloat 4s ease-in-out infinite; }
+.forge-launch-spark { position: absolute; right: 31%; top: 19%; color: #a5f3fc; opacity: .8; font-size: 1.2rem; animation: forgeLaunchTwinkle 2.5s ease-in-out infinite; }
+.forge-launch-orbit { position: absolute; border: 1px solid rgba(103,232,249,.18); border-radius: 50%; pointer-events: none; }
+.forge-orbit-one { width: 180px; height: 180px; right: -35px; top: -55px; }
+.forge-orbit-two { width: 245px; height: 245px; right: -65px; top: -88px; border-color: rgba(167,139,250,.17); }
+@keyframes forgeLaunchFloat { 0%,100% { margin-top: 0; } 50% { margin-top: -9px; } }
+@keyframes forgeLaunchTwinkle { 0%,100% { opacity: .35; transform: scale(.8) rotate(0); } 50% { opacity: 1; transform: scale(1.2) rotate(35deg); } }
+
+#aetherforgeOverlay { display: none; position: fixed; inset: 0; z-index: 9999; width: 100%; height: 100dvh; overflow: hidden; background: #0b0d13; }
+#aetherforgeOverlay.open { display: block; }
+#aetherforgeOverlay .forge-original-app { display: flex; flex-direction: column; width: 100%; max-width: 42rem; height: 100dvh; margin: 0 auto; overflow: hidden; position: relative; background: rgba(11,13,19,.95); border-left: 1px solid rgba(35,41,58,.7); border-right: 1px solid rgba(35,41,58,.7); color: #f3f4f6; font-family: Inter, sans-serif; }
+@media (prefers-reduced-motion: reduce) { .forge-launch-card, .forge-launch-emblem, .forge-launch-spark { animation: none !important; transition: none !important; } }
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -795,6 +1073,19 @@ td { background: #ffffff06; }
     <button class="navcard" data-go="universeScreen" id="openUniverseBtn">
         <span class="bigicon">🌌</span><strong>Cosmic Universe</strong><small>Interactive 3D galaxies, black holes, and solar system.</small></button>
   </div></div>
+
+  <button id="forgeLaunchCard" type="button" aria-label="Open AetherForge" class="forge-launch-card">
+    <span class="forge-launch-orbit forge-orbit-one"></span>
+    <span class="forge-launch-orbit forge-orbit-two"></span>
+    <span class="forge-launch-spark">✦</span>
+    <span class="forge-launch-content">
+      <span class="forge-launch-kicker">YOUR PERSONAL INTELLIGENCE SPACE</span>
+      <span class="forge-launch-title">AetherForge</span>
+      <span class="forge-launch-description">Design · Science · Coding · Ideas</span>
+      <span class="forge-launch-cta">ENTER THE ACCESS ROOM <span aria-hidden="true">↗</span></span>
+    </span>
+    <span class="forge-launch-emblem" aria-hidden="true">⚡</span>
+  </button>
 
 <div class="panel" id="feedbackPanel">
   <h2>💬 Feedback & Ideas</h2>
@@ -1084,6 +1375,342 @@ td { background: #ffffff06; }
 
 <div id="toast" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fde68a;color:#292044;padding:12px 17px;border-radius:30px;font-weight:850;z-index:50;max-width:90%"></div>
 </div>
+
+
+<!-- AetherForge: original interface embedded inside Science Nexus -->
+<section id="aetherforgeOverlay" aria-label="AetherForge Design Access Room">
+  <div class="forge-original-app flex flex-col h-[100dvh] w-full max-w-2xl mx-auto relative select-none sm:select-auto">
+
+  <div id="ambient-mesh" class="ambient-mesh"></div>
+
+  <!-- Non-blocking Toast Notification -->
+  <div id="forge-toast" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-full bg-[#181b23]/95 backdrop-blur border border-[#22d3ee]/45 text-xs font-medium text-[#38bdf8] shadow-xl opacity-0 transition-opacity duration-200">
+    Updated
+  </div>
+
+  <!-- Left Drawer Backdrop -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-40 bg-black/70 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <!-- Left Navigation Drawer -->
+  <aside id="left-drawer" aria-label="Workspace Drawer" class="fixed top-0 left-0 bottom-0 z-50 w-[84vw] max-w-xs bg-gradient-to-b from-[#131722] via-[#10141e] to-[#0d1018] border-r border-[#283044] shadow-2xl flex flex-col -translate-x-full transition-transform duration-250 ease-out">
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between px-4 py-4 border-b border-[#22293b]">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#22d3ee]/25 to-[#6d5dfc]/30 border border-[#22d3ee]/40 flex items-center justify-center text-[#22d3ee] shrink-0 shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="text-sm font-bold text-white tracking-tight truncate">AetherForge</p>
+          <p class="text-[11px] text-cyan-300/80 truncate">Design Access Room</p>
+        </div>
+      </div>
+      <button id="close-drawer-btn" type="button" aria-label="Close drawer" class="w-8 h-8 rounded-lg bg-[#191f2e] hover:bg-[#232b3f] border border-[#2a3349] text-gray-400 hover:text-white flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Top Fixed Controls: Interactive Profile Card + New Chat + Search -->
+    <div class="p-4 pb-3 space-y-3 border-b border-[#202738]">
+      <!-- Interactive Profile Showcase Card -->
+      <div id="interactive-profile-card" role="button" tabindex="0" aria-label="Toggle profile stats" class="group relative p-3.5 rounded-2xl bg-gradient-to-br from-[#1d2336] via-[#161b2a] to-[#121622] border border-[#343f5c] hover:border-[#22d3ee]/60 shadow-lg shadow-black/30 cursor-pointer transition-all duration-200">
+        <div class="flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="relative shrink-0">
+              <div id="drawer-avatar" class="w-11 h-11 rounded-2xl bg-[#5b46e8] text-white font-semibold text-lg flex items-center justify-center shadow-md ring-2 ring-white/15 group-hover:scale-105 transition-transform">
+                ⚡
+              </div>
+              <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#161b2a]"></span>
+            </div>
+            <div class="min-w-0">
+              <p id="drawer-profile-name" class="text-[13.5px] font-bold text-white truncate group-hover:text-cyan-200 transition-colors">Forge Creator</p>
+              <p id="drawer-profile-role" class="text-[11px] text-[#38bdf8] truncate">@aetherforge • Access Member</p>
+            </div>
+          </div>
+
+          <button id="drawer-edit-profile-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#252d42] to-[#1e2436] hover:from-[#2f3954] hover:to-[#262e45] border border-[#3a4663] text-[11px] font-semibold text-cyan-200 hover:text-white shrink-0 transition">
+            Edit
+          </button>
+        </div>
+
+        <p id="drawer-profile-tagline" class="mt-2.5 text-[11.5px] text-gray-300/90 italic truncate">Forging precision design &amp; sharp ideas.</p>
+
+        <!-- Expandable Live Stats Row -->
+        <div id="profile-stats-panel" class="hidden mt-3 pt-2.5 border-t border-[#2b344d] grid grid-cols-3 gap-1.5 text-center">
+          <div class="px-1.5 py-1.5 rounded-xl bg-[#0e121b]/80 border border-[#242c40]">
+            <p id="stat-total-chats" class="text-xs font-bold text-white font-mono">0</p>
+            <p class="text-[10px] text-gray-400">Chats</p>
+          </div>
+          <div class="px-1.5 py-1.5 rounded-xl bg-[#0e121b]/80 border border-[#242c40]">
+            <p id="stat-pinned-chats" class="text-xs font-bold text-[#22d3ee] font-mono">0</p>
+            <p class="text-[10px] text-gray-400">Pinned</p>
+          </div>
+          <div class="px-1.5 py-1.5 rounded-xl bg-[#0e121b]/80 border border-[#242c40]">
+            <p id="stat-active-msgs" class="text-xs font-bold text-indigo-300 font-mono">0</p>
+            <p class="text-[10px] text-gray-400">Msgs</p>
+          </div>
+        </div>
+
+        <div class="mt-2 flex items-center justify-between text-[10px] text-gray-400">
+          <span id="profile-card-hint">Tap card for room stats</span>
+          <span class="text-cyan-300/90 font-medium">Access Active</span>
+        </div>
+      </div>
+
+      <!-- New Chat Button -->
+      <button id="new-chat-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#6d5dfc] via-[#5243e0] to-[#0891b2] hover:brightness-110 active:scale-[0.99] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-lg shadow-[#5b46e8]/25 transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>New Chat</span>
+      </button>
+
+      <!-- Search Saved Chats -->
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+        </svg>
+        <input id="chat-search-input" type="text" placeholder="Search saved chats..." class="w-full pl-8 pr-7 py-1.5 rounded-xl bg-[#0d1018] border border-[#252c3f] focus:border-[#22d3ee] focus:outline-none text-xs text-white placeholder-gray-500 select-text" />
+        <button id="clear-search-btn" type="button" aria-label="Clear search" class="hidden text-gray-400 hover:text-white text-xs absolute right-2.5 top-1/2 -translate-y-1/2">✕</button>
+      </div>
+    </div>
+
+    <!-- Spacious Previous Chats Section -->
+    <div class="flex-1 overflow-y-auto custom-scroll p-4">
+      <div class="flex items-center justify-between mb-2.5 px-0.5">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Chat History</p>
+        <span id="saved-chats-count" class="text-[11px] px-2 py-0.5 rounded-full bg-[#181e2e] border border-[#283148] text-cyan-200 font-mono">0</span>
+      </div>
+      <div id="previous-chats-list" class="space-y-2"></div>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="px-4 py-3 border-t border-[#202738] text-[11px] text-gray-500 flex items-center justify-between">
+      <span>AetherForge • Groq</span>
+      <span class="flex items-center gap-1.5 text-[#38bdf8] font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        Online
+      </span>
+    </div>
+  </aside>
+
+  <!-- Profile Creator / Editor Modal -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#161922] border border-[#2a3346] p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div id="preview-avatar-badge" class="w-10 h-10 rounded-xl bg-[#5b46e8] text-white text-lg flex items-center justify-center shadow">
+            ⚡
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-white">Creator &amp; Member Profile</h2>
+            <p class="text-[11px] text-gray-400">Personalize your AetherForge badge</p>
+          </div>
+        </div>
+        <button id="close-profile-modal-btn" type="button" aria-label="Close profile editor" class="w-8 h-8 rounded-lg bg-[#1d2230] hover:bg-[#262d40] text-gray-400 hover:text-white flex items-center justify-center transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="profile-name-input" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Display Name</label>
+          <input id="profile-name-input" type="text" maxlength="40" placeholder="Your name or studio title" class="w-full px-3 py-2 rounded-xl bg-[#0d0f14] border border-[#2a3245] focus:border-[#22d3ee] focus:outline-none text-xs text-white select-text" />
+        </div>
+
+        <div>
+          <label for="profile-role-input" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Role / Handle</label>
+          <input id="profile-role-input" type="text" maxlength="48" placeholder="e.g. @aetherforge • Lead Creator" class="w-full px-3 py-2 rounded-xl bg-[#0d0f14] border border-[#2a3245] focus:border-[#22d3ee] focus:outline-none text-xs text-white select-text" />
+        </div>
+
+        <div>
+          <label for="profile-tagline-input" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Custom Studio Tagline</label>
+          <input id="profile-tagline-input" type="text" maxlength="80" placeholder="Your studio motto or room note" class="w-full px-3 py-2 rounded-xl bg-[#0d0f14] border border-[#2a3245] focus:border-[#22d3ee] focus:outline-none text-xs text-white select-text" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Badge Emoji</p>
+            <div id="emoji-choices" class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" data-emoji="⚡" class="emoji-opt w-8 h-8 rounded-lg bg-[#0d0f14] border border-[#22d3ee] text-sm flex items-center justify-center">⚡</button>
+              <button type="button" data-emoji="⚛" class="emoji-opt w-8 h-8 rounded-lg bg-[#0d0f14] border border-[#262b38] text-sm flex items-center justify-center">⚛</button>
+              <button type="button" data-emoji="✦" class="emoji-opt w-8 h-8 rounded-lg bg-[#0d0f14] border border-[#262b38] text-sm flex items-center justify-center">✦</button>
+              <button type="button" data-emoji="🚀" class="emoji-opt w-8 h-8 rounded-lg bg-[#0d0f14] border border-[#262b38] text-sm flex items-center justify-center">🚀</button>
+              <button type="button" data-emoji="🎨" class="emoji-opt w-8 h-8 rounded-lg bg-[#0d0f14] border border-[#262b38] text-sm flex items-center justify-center">🎨</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Badge Color</p>
+            <div id="color-choices" class="flex items-center gap-2">
+              <button type="button" data-color="#5b46e8" class="color-opt w-7 h-7 rounded-full bg-[#5b46e8] ring-2 ring-white/80 transition" aria-label="Violet"></button>
+              <button type="button" data-color="#0891b2" class="color-opt w-7 h-7 rounded-full bg-[#0891b2] opacity-80 hover:opacity-100 transition" aria-label="Cyan"></button>
+              <button type="button" data-color="#059669" class="color-opt w-7 h-7 rounded-full bg-[#059669] opacity-80 hover:opacity-100 transition" aria-label="Emerald"></button>
+              <button type="button" data-color="#d97706" class="color-opt w-7 h-7 rounded-full bg-[#d97706] opacity-80 hover:opacity-100 transition" aria-label="Amber"></button>
+              <button type="button" data-color="#db2777" class="color-opt w-7 h-7 rounded-full bg-[#db2777] opacity-80 hover:opacity-100 transition" aria-label="Rose"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p id="profile-validation-msg" class="text-[11px] text-amber-400 hidden">Please enter a display name for your profile.</p>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="cancel-profile-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#202534] hover:bg-[#293044] text-xs font-medium text-gray-300 transition">Cancel</button>
+        <button id="save-profile-btn" type="button" class="px-4 py-2 rounded-xl bg-[#5b46e8] hover:bg-[#4b37d6] text-xs font-semibold text-white transition">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="shrink-0 flex items-center justify-between px-3.5 py-3 bg-[#0d0f14]/85 backdrop-blur-md border-b border-[#222838]/90 z-20 relative">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button id="open-drawer-btn" type="button" aria-label="Open navigation drawer" class="shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br from-[#1b2234] to-[#141926] hover:from-[#222b42] hover:to-[#192030] active:scale-95 border border-[#2d3750] flex items-center justify-center text-cyan-200 hover:text-[#22d3ee] shadow-sm transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+
+      <div class="relative shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br from-[#1b2234] to-[#141824] border border-[#323c54] flex items-center justify-center shadow-inner">
+        <svg class="w-5 h-5 text-[#38bdf8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+        </svg>
+        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#0d0f14]"></span>
+      </div>
+
+      <div class="min-w-0">
+        <h1 class="text-[15.5px] font-bold bg-gradient-to-r from-white via-cyan-100 to-sky-300 bg-clip-text text-transparent tracking-tight truncate">AetherForge</h1>
+        <p class="text-[11.5px] text-gray-400 truncate">Design Access Room &amp; Doubt Engine</p>
+      </div>
+    </div>
+
+    <button id="forgeExitRoom" type="button" aria-label="Return to Science Nexus"
+      class="shrink-0 px-2.5 py-2 rounded-xl bg-[#1b2234] hover:bg-[#252f47] border border-[#22d3ee]/40 text-cyan-200 text-[11px] font-semibold transition">
+      ← Science Nexus
+    </button>
+
+    <!-- Top-Right Three-Dot Overflow Menu (Tinted Translucent Glass) -->
+    <div class="relative shrink-0">
+      <button id="three-dot-btn" type="button" aria-label="More room actions" aria-expanded="false" class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1c2336]/90 to-[#141926]/90 hover:from-[#252f47] hover:to-[#1a2133] active:scale-95 border border-[#323e5c] flex items-center justify-center text-cyan-200 hover:text-white shadow-sm transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="5" r="1.8" />
+          <circle cx="12" cy="12" r="1.8" />
+          <circle cx="12" cy="19" r="1.8" />
+        </svg>
+      </button>
+
+      <div id="three-dot-menu" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-gradient-to-b from-[#1f2947] via-[#151d33] to-[#0e1322] backdrop-blur-xl border border-cyan-400/45 shadow-2xl shadow-[0_14px_34px_rgba(8,145,178,0.24)] py-1.5 z-30">
+
+        <button id="menu-new-chat-btn" type="button" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-cyan-200 hover:bg-cyan-500/15 flex items-center gap-2.5 transition">
+          <span class="w-6 h-6 rounded-lg bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-[#22d3ee]">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+          </span>
+          <span>New Chat</span>
+        </button>
+
+        <button id="menu-copy-last-btn" type="button" class="w-full px-3.5 py-2.5 text-left text-xs font-medium text-gray-100 hover:bg-indigo-500/15 flex items-center gap-2.5 transition">
+          <span class="w-6 h-6 rounded-lg bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+          </span>
+          <span>Copy Last Reply</span>
+        </button>
+
+        <button id="menu-regen-last-btn" type="button" class="w-full px-3.5 py-2.5 text-left text-xs font-medium text-gray-100 hover:bg-amber-500/15 flex items-center gap-2.5 transition">
+          <span class="w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </span>
+          <span>Regenerate Last Reply</span>
+        </button>
+
+        <button id="menu-export-chat-btn" type="button" class="w-full px-3.5 py-2.5 text-left text-xs font-medium text-gray-100 hover:bg-emerald-500/15 flex items-center gap-2.5 transition">
+          <span class="w-6 h-6 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+          </span>
+          <span>Export Chat Text</span>
+        </button>
+
+        <div class="my-1 border-t border-[#2b3550]/80"></div>
+
+        <button id="menu-clear-chat-btn" type="button" class="w-full px-3.5 py-2.5 text-left text-xs font-medium text-rose-300 hover:bg-rose-500/15 flex items-center gap-2.5 transition">
+          <span class="w-6 h-6 rounded-lg bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-300">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </span>
+          <span>Clear Current Chat</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Scrollable Conversation Area -->
+  <main id="chat-feed" class="flex-1 overflow-y-auto custom-scroll px-4 py-4 space-y-4 scroll-smooth relative z-10"></main>
+
+  <!-- Quick-Ask Topic Chips -->
+  <div class="shrink-0 px-4 pt-2 pb-1.5 bg-[#0d0f14]/80 backdrop-blur-md relative z-10">
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <button type="button" data-quick="Break down orbital mechanics and quantum waves in a clear, engaging way for AetherForge." class="quick-chip shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#161922]/90 hover:bg-[#1e2330] active:scale-95 border border-[#2a3042] text-[12.5px] font-medium text-gray-200 transition">
+        <span class="text-[#22d3ee]">⚛</span> AetherForge Core
+      </button>
+      <button type="button" data-quick="Give me 3 sharp UI/UX layout and dark-mode contrast ideas for a creative room." class="quick-chip shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#161922]/90 hover:bg-[#1e2330] active:scale-95 border border-[#2a3042] text-[12.5px] font-medium text-gray-200 transition">
+        <span class="text-indigo-400">✦</span> UI/UX &amp; Design
+      </button>
+      <button type="button" data-quick="Write a clean, responsive HTML and CSS flexbox card example with smooth hover styling." class="quick-chip shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#161922]/90 hover:bg-[#1e2330] active:scale-95 border border-[#2a3042] text-[12.5px] font-medium text-gray-200 transition">
+        <span class="text-emerald-400">⌘</span> Code &amp; Web Dev
+      </button>
+      <button type="button" data-quick="Give me 5 high-retention episode hooks and study notes for a science and design channel." class="quick-chip shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#161922]/90 hover:bg-[#1e2330] active:scale-95 border border-[#2a3042] text-[12.5px] font-medium text-gray-200 transition">
+        <span class="text-amber-400">◈</span> Study &amp; YouTube
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom Input Bar -->
+  <footer class="shrink-0 px-4 pt-1 pb-2.5 bg-[#0d0f14]/85 backdrop-blur-md relative z-10">
+    <div id="composer-box" class="flex items-end gap-2 p-2 rounded-2xl bg-[#13161f]/95 border border-[#2d6a7a]/70 focus-within:border-[#22d3ee] focus-within:shadow-[0_0_18px_rgba(34,211,238,0.18)] transition">
+      <button id="voice-btn" type="button" title="Speak your question" class="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center text-gray-400 hover:text-[#22d3ee] hover:bg-[#1c212e] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" />
+        </svg>
+      </button>
+
+      <textarea
+        id="question-input"
+        rows="1"
+        placeholder="Ask any design, science, code, study, or YouTube question..."
+        class="flex-1 bg-transparent text-[14.5px] text-white placeholder-gray-400 resize-none border-0 focus:outline-none py-1.5 max-h-28 leading-snug select-text"
+      ></textarea>
+
+      <button id="send-question-btn" type="button" title="Send question" class="shrink-0 w-10 h-10 rounded-xl bg-gradient-to-tr from-[#5b46e8] to-[#22d3ee] hover:brightness-110 active:scale-95 disabled:opacity-45 flex items-center justify-center text-white shadow-md transition">
+        <svg class="w-4 h-4 translate-x-[1px] -translate-y-[1px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex items-center justify-between px-1 mt-1.5 text-[11px] text-gray-500">
+      <span id="composer-hint">Tap mic to speak • Enter to send</span>
+      <span id="composer-meta" class="text-gray-400 font-mono">0 words</span>
+    </div>
+  </footer>
+
+  </div>
+</section>
 
 <script type="importmap">
 {
@@ -3182,5 +3809,1158 @@ document.querySelectorAll('[data-go]').forEach(btn => {
   }
 });
 </script>
+
+<script>
+(() => {
+
+    // =========================================================================
+    // Studio runtime configuration (Groq Chat Completions API)
+    // =========================================================================
+    // 👇 PASTE YOUR GROQ API KEY HERE (starts with "gsk_...") 👇
+    const EMBEDDED_API_KEY = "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";
+
+    const GROQ_CHAT_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
+    const GROQ_MODEL_ROUTE = "openai/gpt-oss-120b";
+    const STUDIO_HISTORY_LIMIT = 10;
+    const STUDIO_TIMEOUT_MS = 25000;
+
+    const STORAGE_KEYS = {
+      CHATS: "aetherforge_room_chats_v2",
+      ACTIVE_CHAT: "aetherforge_room_active_chat_v2",
+      PROFILE: "aetherforge_room_profile_v1"
+    };
+
+    const DEFAULT_PROFILE = {
+      name: "Forge Creator",
+      role: "@aetherforge • Access Member",
+      tagline: "Forging precision design & sharp ideas.",
+      emoji: "⚡",
+      color: "#5b46e8"
+    };
+
+    const CORE_ENGINE_PERSONA = `You are AetherForge, the dedicated doubt and creation engine inside a Design Access Room.
+Speak naturally, helpfully, and clearly as the room's own custom engine across design systems, web development, science, study notes, and creative problem solving.
+Formatting rules:
+- Use clean Markdown: **bold** key terms, bullet lists or numbered steps where helpful, and fenced code blocks (\`\`\`language ... \`\`\`) for code.
+- Never output raw LaTeX backslashes or dollar-sign math delimiters like $...$, \\frac{a}{b}, \\approx, \\times, or \\sqrt{...}. Always write math cleanly in readable text and standard symbols.
+- Keep responses clear, well-organized, and easy to read on mobile screens.`;
+
+    const rootEl = document.documentElement;
+    const forgeToast = document.getElementById("forge-toast");
+    const chatFeed = document.getElementById("chat-feed");
+    const questionInput = document.getElementById("question-input");
+    const sendQuestionBtn = document.getElementById("send-question-btn");
+    const voiceBtn = document.getElementById("voice-btn");
+    const composerHint = document.getElementById("composer-hint");
+    const composerMeta = document.getElementById("composer-meta");
+
+    const openDrawerBtn = document.getElementById("open-drawer-btn");
+    const closeDrawerBtn = document.getElementById("close-drawer-btn");
+    const drawerBackdrop = document.getElementById("drawer-backdrop");
+    const leftDrawer = document.getElementById("left-drawer");
+    const newChatBtn = document.getElementById("new-chat-btn");
+    const chatSearchInput = document.getElementById("chat-search-input");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+    const previousChatsList = document.getElementById("previous-chats-list");
+    const savedChatsCount = document.getElementById("saved-chats-count");
+
+    const interactiveProfileCard = document.getElementById("interactive-profile-card");
+    const profileStatsPanel = document.getElementById("profile-stats-panel");
+    const profileCardHint = document.getElementById("profile-card-hint");
+    const statTotalChats = document.getElementById("stat-total-chats");
+    const statPinnedChats = document.getElementById("stat-pinned-chats");
+    const statActiveMsgs = document.getElementById("stat-active-msgs");
+
+    const drawerAvatar = document.getElementById("drawer-avatar");
+    const drawerProfileName = document.getElementById("drawer-profile-name");
+    const drawerProfileRole = document.getElementById("drawer-profile-role");
+    const drawerProfileTagline = document.getElementById("drawer-profile-tagline");
+    const drawerEditProfileBtn = document.getElementById("drawer-edit-profile-btn");
+    const profileModal = document.getElementById("profile-modal");
+    const closeProfileModalBtn = document.getElementById("close-profile-modal-btn");
+    const cancelProfileBtn = document.getElementById("cancel-profile-btn");
+    const saveProfileBtn = document.getElementById("save-profile-btn");
+    const profileNameInput = document.getElementById("profile-name-input");
+    const profileRoleInput = document.getElementById("profile-role-input");
+    const profileTaglineInput = document.getElementById("profile-tagline-input");
+    const previewAvatarBadge = document.getElementById("preview-avatar-badge");
+    const profileValidationMsg = document.getElementById("profile-validation-msg");
+    const emojiButtons = document.querySelectorAll(".emoji-opt");
+    const colorButtons = document.querySelectorAll(".color-opt");
+
+    const threeDotBtn = document.getElementById("three-dot-btn");
+    const threeDotMenu = document.getElementById("three-dot-menu");
+    const menuNewChatBtn = document.getElementById("menu-new-chat-btn");
+    const menuCopyLastBtn = document.getElementById("menu-copy-last-btn");
+    const menuRegenLastBtn = document.getElementById("menu-regen-last-btn");
+    const menuExportChatBtn = document.getElementById("menu-export-chat-btn");
+    const menuClearChatBtn = document.getElementById("menu-clear-chat-btn");
+
+    let profile = loadProfile();
+    let chats = loadChats();
+    let activeChatId = loadActiveChatId();
+    let isBusy = false;
+    let currentAbortHandler = null;
+    let toastTimeout = null;
+    let draftEmoji = profile.emoji;
+    let draftColor = profile.color;
+    let statsExpanded = false;
+
+    function triggerToast(message) {
+      forgeToast.textContent = message;
+      forgeToast.classList.remove("opacity-0");
+      forgeToast.classList.add("opacity-100");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        forgeToast.classList.remove("opacity-100");
+        forgeToast.classList.add("opacity-0");
+      }, 1700);
+    }
+
+    function safeJsonParse(raw, fallback) {
+      if (!raw) return fallback;
+      try {
+        return JSON.parse(raw);
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    // Pointer/touch interactive gradient spotlight
+    function updateSpotlight(clientX, clientY) {
+      const xPct = Math.max(0, Math.min(100, (clientX / window.innerWidth) * 100));
+      const yPct = Math.max(0, Math.min(100, (clientY / window.innerHeight) * 100));
+      rootEl.style.setProperty("--gx", `${xPct.toFixed(1)}%`);
+      rootEl.style.setProperty("--gy", `${yPct.toFixed(1)}%`);
+    }
+
+    document.addEventListener("pointermove", (e) => {
+      updateSpotlight(e.clientX, e.clientY);
+    }, { passive: true });
+
+    document.addEventListener("touchmove", (e) => {
+      if (e.touches && e.touches[0]) {
+        updateSpotlight(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    function loadProfile() {
+      const parsed = safeJsonParse(localStorage.getItem(STORAGE_KEYS.PROFILE), null);
+      if (!parsed || typeof parsed !== "object") return { ...DEFAULT_PROFILE };
+      return {
+        name: (parsed.name || DEFAULT_PROFILE.name).trim() || DEFAULT_PROFILE.name,
+        role: (parsed.role || DEFAULT_PROFILE.role).trim() || DEFAULT_PROFILE.role,
+        tagline: (parsed.tagline || DEFAULT_PROFILE.tagline).trim() || DEFAULT_PROFILE.tagline,
+        emoji: parsed.emoji || DEFAULT_PROFILE.emoji,
+        color: parsed.color || DEFAULT_PROFILE.color
+      };
+    }
+
+    function saveProfile(nextProfile) {
+      profile = { ...nextProfile };
+      localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(profile));
+      renderProfileBadge();
+    }
+
+    function createEmptyChat() {
+      return {
+        id: "chat_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+        title: "New Room Session",
+        pinned: false,
+        updatedAt: Date.now(),
+        messages: []
+      };
+    }
+
+    function loadChats() {
+      const parsed = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CHATS), []);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter((c) => c && typeof c.id === "string" && Array.isArray(c.messages));
+    }
+
+    function persistChats() {
+      localStorage.setItem(STORAGE_KEYS.CHATS, JSON.stringify(chats));
+      renderPreviousChatsList();
+      refreshProfileStats();
+    }
+
+    function loadActiveChatId() {
+      return localStorage.getItem(STORAGE_KEYS.ACTIVE_CHAT) || "";
+    }
+
+    function persistActiveChatId(id) {
+      localStorage.setItem(STORAGE_KEYS.ACTIVE_CHAT, id);
+    }
+
+    function getActiveChat() {
+      let current = chats.find((c) => c.id === activeChatId);
+      if (!current) {
+        current = createEmptyChat();
+        chats.unshift(current);
+        activeChatId = current.id;
+        persistActiveChatId(activeChatId);
+        persistChats();
+      }
+      return current;
+    }
+
+    function refreshProfileStats() {
+      const current = getActiveChat();
+      const pinnedCount = chats.filter((c) => Boolean(c.pinned)).length;
+      statTotalChats.textContent = String(chats.length);
+      statPinnedChats.textContent = String(pinnedCount);
+      statActiveMsgs.textContent = String(current.messages.length);
+    }
+
+    function renderProfileBadge() {
+      drawerAvatar.textContent = profile.emoji;
+      drawerAvatar.style.backgroundColor = profile.color;
+      drawerProfileName.textContent = profile.name;
+      drawerProfileRole.textContent = profile.role;
+      drawerProfileTagline.textContent = profile.tagline;
+      refreshProfileStats();
+    }
+
+    function toggleProfileStats() {
+      statsExpanded = !statsExpanded;
+      profileStatsPanel.classList.toggle("hidden", !statsExpanded);
+      profileCardHint.textContent = statsExpanded ? "Tap card to hide stats" : "Tap card for room stats";
+      if (statsExpanded) refreshProfileStats();
+    }
+
+    interactiveProfileCard.addEventListener("click", (e) => {
+      if (e.target.closest("#drawer-edit-profile-btn")) return;
+      toggleProfileStats();
+    });
+
+    interactiveProfileCard.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleProfileStats();
+      }
+    });
+
+    function syncDraftSelectionUI() {
+      previewAvatarBadge.textContent = draftEmoji;
+      previewAvatarBadge.style.backgroundColor = draftColor;
+
+      emojiButtons.forEach((btn) => {
+        const active = btn.getAttribute("data-emoji") === draftEmoji;
+        btn.classList.toggle("border-[#22d3ee]", active);
+        btn.classList.toggle("border-[#262b38]", !active);
+      });
+
+      colorButtons.forEach((btn) => {
+        const active = btn.getAttribute("data-color") === draftColor;
+        btn.classList.toggle("ring-2", active);
+        btn.classList.toggle("ring-white/80", active);
+        btn.classList.toggle("opacity-80", !active);
+      });
+    }
+
+    function openProfileModal() {
+      closeThreeDotMenu();
+      closeDrawer();
+      draftEmoji = profile.emoji;
+      draftColor = profile.color;
+      profileNameInput.value = profile.name;
+      profileRoleInput.value = profile.role;
+      profileTaglineInput.value = profile.tagline;
+      profileValidationMsg.classList.add("hidden");
+      syncDraftSelectionUI();
+      profileModal.classList.remove("hidden");
+      profileNameInput.focus();
+    }
+
+    function closeProfileModal() {
+      profileModal.classList.add("hidden");
+    }
+
+    emojiButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        draftEmoji = btn.getAttribute("data-emoji") || "⚡";
+        syncDraftSelectionUI();
+      });
+    });
+
+    colorButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        draftColor = btn.getAttribute("data-color") || "#5b46e8";
+        syncDraftSelectionUI();
+      });
+    });
+
+    drawerEditProfileBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openProfileModal();
+    });
+
+    closeProfileModalBtn.addEventListener("click", closeProfileModal);
+    cancelProfileBtn.addEventListener("click", closeProfileModal);
+
+    saveProfileBtn.addEventListener("click", () => {
+      const cleanName = profileNameInput.value.trim();
+      if (!cleanName) {
+        profileValidationMsg.classList.remove("hidden");
+        profileNameInput.focus();
+        return;
+      }
+      profileValidationMsg.classList.add("hidden");
+      saveProfile({
+        name: cleanName,
+        role: profileRoleInput.value.trim() || "Access Member",
+        tagline: profileTaglineInput.value.trim() || "Design Access Room",
+        emoji: draftEmoji,
+        color: draftColor
+      });
+      closeProfileModal();
+      triggerToast("Profile saved");
+    });
+
+    function openDrawer() {
+      closeThreeDotMenu();
+      refreshProfileStats();
+      renderPreviousChatsList();
+      drawerBackdrop.classList.remove("opacity-0", "pointer-events-none");
+      drawerBackdrop.classList.add("opacity-100", "pointer-events-auto");
+      leftDrawer.classList.remove("-translate-x-full");
+      leftDrawer.classList.add("translate-x-0");
+    }
+
+    function closeDrawer() {
+      leftDrawer.classList.remove("translate-x-0");
+      leftDrawer.classList.add("-translate-x-full");
+      drawerBackdrop.classList.remove("opacity-100", "pointer-events-auto");
+      drawerBackdrop.classList.add("opacity-0", "pointer-events-none");
+    }
+
+    openDrawerBtn.addEventListener("click", openDrawer);
+    closeDrawerBtn.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    function openThreeDotMenu() {
+      threeDotMenu.classList.remove("hidden");
+      threeDotBtn.setAttribute("aria-expanded", "true");
+    }
+
+    function closeThreeDotMenu() {
+      threeDotMenu.classList.add("hidden");
+      threeDotBtn.setAttribute("aria-expanded", "false");
+    }
+
+    threeDotBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (threeDotMenu.classList.contains("hidden")) openThreeDotMenu();
+      else closeThreeDotMenu();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!threeDotMenu.classList.contains("hidden") && !threeDotMenu.contains(e.target) && e.target !== threeDotBtn) {
+        closeThreeDotMenu();
+      }
+    });
+
+    function startNewChatSession(shouldCloseDrawer = false) {
+      if (isBusy && currentAbortHandler) {
+        currentAbortHandler("user_stopped");
+      }
+      const fresh = createEmptyChat();
+      chats.unshift(fresh);
+      activeChatId = fresh.id;
+      persistActiveChatId(activeChatId);
+      persistChats();
+      renderActiveChatFeed();
+      if (shouldCloseDrawer) closeDrawer();
+      triggerToast("Started new chat");
+    }
+
+    newChatBtn.addEventListener("click", () => startNewChatSession(true));
+    menuNewChatBtn.addEventListener("click", () => {
+      closeThreeDotMenu();
+      startNewChatSession(false);
+    });
+
+    // Chat search filter
+    chatSearchInput.addEventListener("input", () => {
+      const hasQuery = chatSearchInput.value.trim().length > 0;
+      clearSearchBtn.classList.toggle("hidden", !hasQuery);
+      renderPreviousChatsList();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      chatSearchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      renderPreviousChatsList();
+      chatSearchInput.focus();
+    });
+
+    function formatChatTitle(firstText) {
+      const compact = (firstText || "").replace(/\s+/g, " ").trim();
+      if (!compact) return "New Room Session";
+      return compact.length > 34 ? compact.slice(0, 34).trim() + "…" : compact;
+    }
+
+    function renderPreviousChatsList() {
+      const query = (chatSearchInput?.value || "").trim().toLowerCase();
+      const sorted = [...chats]
+        .filter((c) => {
+          if (!query) return true;
+          const titleMatch = (c.title || "").toLowerCase().includes(query);
+          const msgMatch = c.messages.some((m) => (m.text || "").toLowerCase().includes(query));
+          return titleMatch || msgMatch;
+        })
+        .sort((a, b) => {
+          if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
+
+      savedChatsCount.textContent = String(sorted.length);
+      previousChatsList.innerHTML = "";
+
+      if (sorted.length === 0) {
+        previousChatsList.innerHTML = `<p class="text-xs text-gray-500 py-2">${query ? "No matching chats found." : "No saved chats yet. Start asking a question!"}</p>`;
+        return;
+      }
+
+      sorted.forEach((chatItem) => {
+        const isCurrent = chatItem.id === activeChatId;
+        const row = document.createElement("div");
+        row.className = `group flex items-center justify-between gap-1 px-3 py-2.5 rounded-xl border text-xs transition ${
+          isCurrent
+            ? "bg-gradient-to-r from-[#1b2234] to-[#171c2b] border-[#22d3ee]/50 text-white shadow-sm"
+            : "bg-[#151822]/90 hover:bg-[#1a1f2c] border-[#232838] text-gray-300"
+        }`;
+
+        const openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "flex-1 min-w-0 text-left truncate font-medium py-0.5 flex items-center gap-1.5";
+        openBtn.innerHTML = `${chatItem.pinned ? `<span class="text-[#22d3ee] shrink-0">📌</span>` : ``}<span class="truncate">${escapeHtml(chatItem.title || "Untitled Chat")}</span>`;
+        openBtn.addEventListener("click", () => {
+          if (isBusy && currentAbortHandler) {
+            currentAbortHandler("user_stopped");
+          }
+          activeChatId = chatItem.id;
+          persistActiveChatId(activeChatId);
+          renderActiveChatFeed();
+          renderPreviousChatsList();
+          refreshProfileStats();
+          closeDrawer();
+          triggerToast("Opened chat");
+        });
+
+        const actionsWrap = document.createElement("div");
+        actionsWrap.className = "flex items-center gap-0.5 shrink-0";
+
+        const pinBtn = document.createElement("button");
+        pinBtn.type = "button";
+        pinBtn.title = chatItem.pinned ? "Unpin chat" : "Pin chat";
+        pinBtn.ariaLabel = chatItem.pinned ? "Unpin chat" : "Pin chat";
+        pinBtn.className = `w-6 h-6 rounded-md hover:bg-[#252c3f] flex items-center justify-center transition ${
+          chatItem.pinned ? "text-[#22d3ee]" : "text-gray-400 hover:text-white"
+        }`;
+        pinBtn.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>`;
+        pinBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          chatItem.pinned = !chatItem.pinned;
+          persistChats();
+          triggerToast(chatItem.pinned ? "Chat pinned" : "Chat unpinned");
+        });
+
+        const renameBtn = document.createElement("button");
+        renameBtn.type = "button";
+        renameBtn.title = "Rename chat";
+        renameBtn.ariaLabel = "Rename chat";
+        renameBtn.className = "w-6 h-6 rounded-md hover:bg-[#252c3f] text-gray-400 hover:text-[#38bdf8] flex items-center justify-center transition";
+        renameBtn.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path stroke-linecap="round" stroke-linejoin="round" d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+        renameBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          startInlineRename(row, openBtn, chatItem);
+        });
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.title = "Delete chat";
+        deleteBtn.ariaLabel = "Delete chat";
+        deleteBtn.className = "w-6 h-6 rounded-md hover:bg-rose-500/20 text-gray-400 hover:text-rose-400 flex items-center justify-center transition";
+        deleteBtn.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>`;
+        deleteBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          chats = chats.filter((c) => c.id !== chatItem.id);
+          if (activeChatId === chatItem.id) {
+            if (chats.length > 0) {
+              activeChatId = chats[0].id;
+            } else {
+              const fresh = createEmptyChat();
+              chats.unshift(fresh);
+              activeChatId = fresh.id;
+            }
+            persistActiveChatId(activeChatId);
+            renderActiveChatFeed();
+          }
+          persistChats();
+          triggerToast("Chat deleted");
+        });
+
+        actionsWrap.appendChild(pinBtn);
+        actionsWrap.appendChild(renameBtn);
+        actionsWrap.appendChild(deleteBtn);
+        row.appendChild(openBtn);
+        row.appendChild(actionsWrap);
+        previousChatsList.appendChild(row);
+      });
+    }
+
+    function startInlineRename(rowEl, titleBtn, chatObj) {
+      if (rowEl.querySelector(".inline-rename-input")) return;
+      const input = document.createElement("input");
+      input.type = "text";
+      input.maxLength = 42;
+      input.value = chatObj.title || "";
+      input.className = "inline-rename-input flex-1 min-w-0 px-2 py-1 rounded bg-[#0d0f14] border border-[#22d3ee] text-xs text-white focus:outline-none select-text";
+
+      const commitRename = () => {
+        const nextTitle = input.value.trim() || "Untitled Chat";
+        chatObj.title = nextTitle;
+        chatObj.updatedAt = Date.now();
+        persistChats();
+        triggerToast("Chat renamed");
+      };
+
+      input.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          commitRename();
+        } else if (ev.key === "Escape") {
+          renderPreviousChatsList();
+        }
+      });
+
+      input.addEventListener("blur", commitRename);
+      titleBtn.replaceWith(input);
+      input.focus();
+      input.select();
+    }
+
+    menuClearChatBtn.addEventListener("click", () => {
+      closeThreeDotMenu();
+      if (isBusy && currentAbortHandler) {
+        currentAbortHandler("user_stopped");
+      }
+      const current = getActiveChat();
+      current.messages = [];
+      current.title = "New Room Session";
+      current.updatedAt = Date.now();
+      persistChats();
+      renderActiveChatFeed();
+      triggerToast("Current chat cleared");
+    });
+
+    function getLastAssistantReplyText() {
+      const current = getActiveChat();
+      for (let i = current.messages.length - 1; i >= 0; i--) {
+        if (current.messages[i].role === "assistant" && !current.messages[i].isNotice) {
+          return formatReadableMath(current.messages[i].text);
+        }
+      }
+      return "";
+    }
+
+    async function writeClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {
+          // Fallback below
+        }
+      }
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.style.position = "fixed";
+      helper.style.opacity = "0";
+      document.body.appendChild(helper);
+      helper.focus();
+      helper.select();
+      let success = false;
+      try {
+        success = document.execCommand("copy");
+      } catch (_) {
+        success = false;
+      }
+      document.body.removeChild(helper);
+      return success;
+    }
+
+    menuCopyLastBtn.addEventListener("click", async () => {
+      closeThreeDotMenu();
+      const lastText = getLastAssistantReplyText();
+      if (!lastText) {
+        triggerToast("No reply yet");
+        return;
+      }
+      const ok = await writeClipboard(lastText);
+      triggerToast(ok ? "Copied last reply" : "Unable to copy");
+    });
+
+    menuRegenLastBtn.addEventListener("click", async () => {
+      closeThreeDotMenu();
+      if (isBusy) return;
+      const current = getActiveChat();
+      let lastUserIdx = -1;
+      for (let i = current.messages.length - 1; i >= 0; i--) {
+        if (current.messages[i].role === "user") {
+          lastUserIdx = i;
+          break;
+        }
+      }
+      if (lastUserIdx === -1) {
+        triggerToast("No prompt to regenerate");
+        return;
+      }
+      const lastPrompt = current.messages[lastUserIdx].text;
+      current.messages = current.messages.slice(0, lastUserIdx);
+      persistChats();
+      renderActiveChatFeed();
+      await handleAskQuestion(lastPrompt);
+    });
+
+    menuExportChatBtn.addEventListener("click", async () => {
+      closeThreeDotMenu();
+      const current = getActiveChat();
+      const lines = [
+        `AetherForge — ${current.title || "Room Session"}`,
+        `Member: ${profile.name} (${profile.role})`,
+        "----------------------------------------"
+      ];
+
+      if (current.messages.length === 0) {
+        lines.push("(No messages in this chat yet.)");
+      } else {
+        current.messages.forEach((msg) => {
+          const speaker = msg.role === "user" ? profile.name : "AetherForge";
+          lines.push(`\n[${speaker}]\n${formatReadableMath(msg.text)}`);
+        });
+      }
+
+      const exported = lines.join("\n");
+      const copied = await writeClipboard(exported);
+      triggerToast(copied ? "Chat text copied to clipboard" : "Export ready");
+    });
+
+    function formatReadableMath(text) {
+      if (!text) return "";
+      let cleaned = String(text);
+      cleaned = cleaned.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => expr.trim());
+      cleaned = cleaned.replace(/\$([^$\n]+?)\$/g, (_, expr) => expr.trim());
+      for (let pass = 0; pass < 3; pass++) {
+        cleaned = cleaned.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1 / $2)");
+        cleaned = cleaned.replace(/\\sqrt\{([^{}]+)\}/g, "√($1)");
+      }
+      cleaned = cleaned
+        .replace(/\\approx/g, "≈")
+        .replace(/\\times/g, "×")
+        .replace(/\\cdot/g, "·")
+        .replace(/\\div/g, "÷")
+        .replace(/\\neq/g, "≠")
+        .replace(/\\leq/g, "≤")
+        .replace(/\\geq/g, "≥")
+        .replace(/\\pm/g, "±")
+        .replace(/\\infty/g, "∞")
+        .replace(/\\pi/g, "π")
+        .replace(/\\theta/g, "θ")
+        .replace(/\\lambda/g, "λ")
+        .replace(/\\alpha/g, "α")
+        .replace(/\\beta/g, "β")
+        .replace(/\\gamma/g, "γ")
+        .replace(/\\Delta/g, "Δ")
+        .replace(/\\rightarrow/g, "→")
+        .replace(/\\leftarrow/g, "←")
+        .replace(/\\quad/g, " ")
+        .replace(/\\,/g, " ");
+      return cleaned;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderFormattedBody(rawText) {
+      const normalized = formatReadableMath(rawText);
+      const snippets = [];
+
+      const textWithPlaceholders = normalized.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+        const idx = snippets.length;
+        const safeLang = escapeHtml((lang || "code").trim());
+        const safeCode = escapeHtml(code.trimEnd());
+        snippets.push(`
+          <div class="my-2.5 rounded-xl overflow-hidden border border-[#2a3142] bg-[#0d1017]">
+            <div class="flex items-center justify-between px-3 py-1.5 bg-[#151924] border-b border-[#242a38] text-[11px] text-gray-400 font-mono">
+              <span>${safeLang}</span>
+              <button type="button" onclick="copySnippetBlock(this)" class="text-[#38bdf8] hover:underline font-sans font-medium">Copy</button>
+            </div>
+            <pre class="p-3 overflow-x-auto text-[12.5px] font-mono text-gray-200 leading-relaxed"><code>${safeCode}</code></pre>
+          </div>
+        `);
+        return `@@SNIPPET_${idx}@@`;
+      });
+
+      let htmlText = escapeHtml(textWithPlaceholders);
+      htmlText = htmlText.replace(/^### (.*)$/gm, "<h3>$1</h3>");
+      htmlText = htmlText.replace(/^## (.*)$/gm, "<h2>$1</h2>");
+      htmlText = htmlText.replace(/^# (.*)$/gm, "<h1>$1</h1>");
+      htmlText = htmlText.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      htmlText = htmlText.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+
+      const lines = htmlText.split("\n");
+      let rendered = "";
+      let openUl = false;
+      let openOl = false;
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (/^[-*•]\s+/.test(trimmed)) {
+          if (openOl) { rendered += "</ol>"; openOl = false; }
+          if (!openUl) { rendered += "<ul>"; openUl = true; }
+          rendered += `<li>${trimmed.replace(/^[-*•]\s+/, "")}</li>`;
+        } else if (/^\d+\.\s+/.test(trimmed)) {
+          if (openUl) { rendered += "</ul>"; openUl = false; }
+          if (!openOl) { rendered += "<ol>"; openOl = true; }
+          rendered += `<li>${trimmed.replace(/^\d+\.\s+/, "")}</li>`;
+        } else {
+          if (openUl) { rendered += "</ul>"; openUl = false; }
+          if (openOl) { rendered += "</ol>"; openOl = false; }
+          if (trimmed.startsWith("@@SNIPPET_")) {
+            rendered += trimmed;
+          } else if (trimmed.startsWith("<h")) {
+            rendered += trimmed;
+          } else if (trimmed.length > 0) {
+            rendered += `<p>${trimmed}</p>`;
+          }
+        }
+      }
+
+      if (openUl) rendered += "</ul>";
+      if (openOl) rendered += "</ol>";
+
+      snippets.forEach((snippetHtml, i) => {
+        rendered = rendered.replace(`@@SNIPPET_${i}@@`, snippetHtml);
+      });
+
+      return rendered || `<p>${escapeHtml(normalized)}</p>`;
+    }
+
+    window.copySnippetBlock = async function(btn) {
+      const codeEl = btn.closest("div").nextElementSibling;
+      const code = codeEl ? codeEl.innerText : "";
+      const ok = await writeClipboard(code);
+      if (ok) {
+        const prev = btn.textContent;
+        btn.textContent = "Copied!";
+        triggerToast("Code copied");
+        setTimeout(() => { btn.textContent = prev; }, 1400);
+      }
+    };
+
+    window.copyBubbleReply = async function(btn) {
+      const raw = decodeURIComponent(btn.getAttribute("data-payload") || "");
+      const ok = await writeClipboard(formatReadableMath(raw));
+      if (ok) {
+        const prev = btn.textContent;
+        btn.textContent = "✓ Copied";
+        triggerToast("Reply copied");
+        setTimeout(() => { btn.textContent = prev; }, 1400);
+      }
+    };
+
+    function scrollFeedToBottom() {
+      chatFeed.scrollTop = chatFeed.scrollHeight;
+    }
+
+    function appendWelcomeCard() {
+      const card = document.createElement("div");
+      card.className = "flex items-start gap-3";
+      card.innerHTML = `
+        <div class="shrink-0 w-9 h-9 rounded-full bg-gradient-to-br from-[#1b2234] to-[#141824] border border-[#2f3952] flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-[#38bdf8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0 px-4 py-3.5 rounded-2xl rounded-tl-sm bg-[#181b23]/95 backdrop-blur border border-[#282e3e] text-[14.5px] text-gray-200 shadow-sm select-text">
+          <div class="engine-prose">
+            <p>Welcome to <strong>AetherForge</strong>, ${escapeHtml(profile.name)}.</p>
+            <p>Your workspace is ready for any design, science, coding, study, or YouTube question.</p>
+          </div>
+        </div>
+      `;
+      chatFeed.appendChild(card);
+    }
+
+    function appendUserMessageNode(text) {
+      const row = document.createElement("div");
+      row.className = "flex justify-end";
+      row.innerHTML = `
+        <div class="max-w-[84%] px-4 py-3 rounded-2xl rounded-br-sm bg-gradient-to-br from-[#6d5dfc] to-[#523ee0] text-white text-[14.5px] leading-relaxed shadow-md shadow-[#5b46e8]/20 select-text whitespace-pre-wrap">${escapeHtml(text)}</div>
+      `;
+      chatFeed.appendChild(row);
+    }
+
+    function appendEngineMessageNode(text, showCopy = true) {
+      const row = document.createElement("div");
+      row.className = "flex items-start gap-3";
+      const encoded = encodeURIComponent(text);
+      row.innerHTML = `
+        <div class="shrink-0 w-9 h-9 rounded-full bg-gradient-to-br from-[#1b2234] to-[#141824] border border-[#2f3952] flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-[#38bdf8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0 px-4 py-3.5 rounded-2xl rounded-tl-sm bg-[#181b23]/95 backdrop-blur border border-[#282e3e] text-[14.5px] text-gray-200 shadow-sm select-text">
+          <div class="engine-prose">${renderFormattedBody(text)}</div>
+          ${showCopy ? `
+            <div class="mt-2.5 pt-2 border-t border-[#242936] flex justify-end">
+              <button type="button" data-payload="${encoded}" onclick="copyBubbleReply(this)" class="text-[11.5px] text-gray-400 hover:text-[#38bdf8] transition">
+                Copy Response
+              </button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+      chatFeed.appendChild(row);
+    }
+
+    function renderActiveChatFeed() {
+      chatFeed.innerHTML = "";
+      appendWelcomeCard();
+      const current = getActiveChat();
+      current.messages.forEach((m) => {
+        if (m.role === "user") {
+          appendUserMessageNode(m.text);
+        } else {
+          appendEngineMessageNode(m.text, !m.isNotice);
+        }
+      });
+      scrollFeedToBottom();
+    }
+
+    function showThinkingRow() {
+      removeThinkingRow();
+      const row = document.createElement("div");
+      row.id = "thinking-row";
+      row.className = "flex items-start gap-3";
+      row.innerHTML = `
+        <div class="shrink-0 w-9 h-9 rounded-full bg-[#161b26] border border-[#2a3346] flex items-center justify-center">
+          <svg class="w-4 h-4 text-[#38bdf8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+          </svg>
+        </div>
+        <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-[#181b23] border border-[#252a37] flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#38bdf8] typing-dot"></span>
+          <span class="w-2 h-2 rounded-full bg-[#38bdf8] typing-dot"></span>
+          <span class="w-2 h-2 rounded-full bg-[#38bdf8] typing-dot"></span>
+          <button id="stop-reply-btn" type="button" class="ml-2 px-2.5 py-1 rounded-lg bg-[#232838] hover:bg-rose-500/20 border border-[#32394f] hover:border-rose-500/50 text-[11px] font-semibold text-gray-200 hover:text-rose-300 transition">
+            Stop
+          </button>
+        </div>
+      `;
+      chatFeed.appendChild(row);
+      scrollFeedToBottom();
+
+      document.getElementById("stop-reply-btn").addEventListener("click", () => {
+        if (currentAbortHandler) {
+          currentAbortHandler("user_stopped");
+        }
+      });
+    }
+
+    function removeThinkingRow() {
+      const el = document.getElementById("thinking-row");
+      if (el) el.remove();
+    }
+
+    function resolveTransportKey() {
+      const key = (EMBEDDED_API_KEY || "").trim();
+      if (!key || key === "PASTE_YOUR_GROQ_API_KEY_HERE" || key === "PASTE_YOUR_NEW_API_KEY_HERE") {
+        return "";
+      }
+      return key;
+    }
+
+    function toGroqMessages(messages) {
+      const nonNotices = messages.filter((m) => !m.isNotice);
+      const sliced = nonNotices.slice(-STUDIO_HISTORY_LIMIT);
+      return [
+        { role: "system", content: CORE_ENGINE_PERSONA },
+        ...sliced.map((m) => ({
+          role: m.role === "user" ? "user" : "assistant",
+          content: m.text
+        }))
+      ];
+    }
+
+    async function dispatchEngineAttempt(transportKey, groqMessages) {
+      const controller = new AbortController();
+      let abortReason = "";
+
+      const triggerAbort = (reason) => {
+        if (abortReason) return;
+        abortReason = reason;
+        controller.abort();
+      };
+
+      currentAbortHandler = triggerAbort;
+      const timeoutHandle = setTimeout(() => triggerAbort("timeout"), STUDIO_TIMEOUT_MS);
+
+      try {
+        const response = await fetch(GROQ_CHAT_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${transportKey}`
+          },
+          body: JSON.stringify({
+            model: GROQ_MODEL_ROUTE,
+            messages: groqMessages,
+            temperature: 0.7,
+            max_completion_tokens: 1400
+          }),
+          signal: controller.signal
+        });
+
+        let data = null;
+        try {
+          data = await response.json();
+        } catch (_) {
+          data = null;
+        }
+
+        if (!response.ok) {
+          const detail = data?.error?.message || response.statusText || "Request rejected";
+          const err = new Error(`HTTP ${response.status}: ${detail}`);
+          err.status = response.status;
+          err.retriable = response.status === 429 || response.status >= 500;
+          throw err;
+        }
+
+        const rawContent = data?.choices?.[0]?.message?.content;
+        const reply = Array.isArray(rawContent)
+          ? rawContent.map((part) => (typeof part === "string" ? part : part?.text || "")).join("").trim()
+          : String(rawContent || "").trim();
+
+        if (!reply) {
+          const emptyErr = new Error("Empty response payload received from Groq.");
+          emptyErr.retriable = true;
+          throw emptyErr;
+        }
+
+        return reply;
+      } catch (err) {
+        if (abortReason === "user_stopped") {
+          const stoppedErr = new Error("Generation stopped.");
+          stoppedErr.stopped = true;
+          stoppedErr.retriable = false;
+          throw stoppedErr;
+        }
+
+        if (abortReason === "timeout") {
+          const timeoutErr = new Error(`Request timed out after ${Math.round(STUDIO_TIMEOUT_MS / 1000)}s.`);
+          timeoutErr.retriable = true;
+          throw timeoutErr;
+        }
+
+        if (err?.name === "AbortError") {
+          const abortErr = new Error("Request interrupted.");
+          abortErr.retriable = true;
+          throw abortErr;
+        }
+
+        if (err instanceof TypeError) {
+          const netErr = new Error(`Network fetch error: ${err.message || "Connection failed"}`);
+          netErr.retriable = true;
+          throw netErr;
+        }
+
+        if (typeof err?.retriable !== "boolean") {
+          err.retriable = false;
+        }
+        throw err;
+      } finally {
+        clearTimeout(timeoutHandle);
+        if (currentAbortHandler === triggerAbort) {
+          currentAbortHandler = null;
+        }
+      }
+    }
+
+    async function runEngineWithRetry(transportKey, groqMessages) {
+      try {
+        return await dispatchEngineAttempt(transportKey, groqMessages);
+      } catch (firstAttemptErr) {
+        if (firstAttemptErr?.stopped || !firstAttemptErr?.retriable) {
+          throw firstAttemptErr;
+        }
+        composerHint.textContent = "Retrying connection...";
+        try {
+          return await dispatchEngineAttempt(transportKey, groqMessages);
+        } finally {
+          composerHint.textContent = "Tap mic to speak • Enter to send";
+        }
+      }
+    }
+
+    async function handleAskQuestion(overridePrompt) {
+      if (isBusy) return;
+      const rawPrompt = overridePrompt !== undefined ? overridePrompt : questionInput.value;
+      const promptText = (rawPrompt || "").trim();
+      if (!promptText) return;
+
+      const currentChat = getActiveChat();
+      if (overridePrompt === undefined) {
+        questionInput.value = "";
+        questionInput.style.height = "auto";
+        updateComposerWordCount();
+      }
+
+      if (currentChat.messages.length === 0) {
+        currentChat.title = formatChatTitle(promptText);
+      }
+      currentChat.messages.push({ role: "user", text: promptText });
+      currentChat.updatedAt = Date.now();
+      persistChats();
+
+      appendUserMessageNode(promptText);
+      scrollFeedToBottom();
+
+      const transportKey = resolveTransportKey();
+      if (!transportKey) {
+        const unconfiguredMsg = "Groq API key not set yet. Paste your Groq key into `EMBEDDED_API_KEY` inside the `<script>` tag to enable replies.";
+        currentChat.messages.push({ role: "assistant", text: unconfiguredMsg, isNotice: true });
+        currentChat.updatedAt = Date.now();
+        persistChats();
+        appendEngineMessageNode(unconfiguredMsg, false);
+        scrollFeedToBottom();
+        return;
+      }
+
+      isBusy = true;
+      sendQuestionBtn.disabled = true;
+      showThinkingRow();
+
+      try {
+        const groqMessages = toGroqMessages(currentChat.messages);
+        const reply = await runEngineWithRetry(transportKey, groqMessages);
+
+        removeThinkingRow();
+        currentChat.messages.push({ role: "assistant", text: reply });
+        currentChat.updatedAt = Date.now();
+        persistChats();
+
+        appendEngineMessageNode(reply, true);
+        scrollFeedToBottom();
+      } catch (err) {
+        removeThinkingRow();
+        const diagnosticMsg = err?.stopped
+          ? "Generation stopped."
+          : `Diagnostic: ${err?.message || String(err)}`;
+
+        currentChat.messages.push({ role: "assistant", text: diagnosticMsg, isNotice: true });
+        currentChat.updatedAt = Date.now();
+        persistChats();
+
+        appendEngineMessageNode(diagnosticMsg, false);
+        scrollFeedToBottom();
+      } finally {
+        isBusy = false;
+        sendQuestionBtn.disabled = false;
+        composerHint.textContent = "Tap mic to speak • Enter to send";
+      }
+    }
+
+    function updateComposerWordCount() {
+      const words = questionInput.value.trim().split(/\s+/).filter(Boolean).length;
+      composerMeta.textContent = `${words} ${words === 1 ? "word" : "words"}`;
+    }
+
+    questionInput.addEventListener("input", () => {
+      questionInput.style.height = "auto";
+      questionInput.style.height = Math.min(questionInput.scrollHeight, 112) + "px";
+      updateComposerWordCount();
+    });
+
+    questionInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        handleAskQuestion();
+      }
+    });
+
+    sendQuestionBtn.addEventListener("click", () => handleAskQuestion());
+
+    document.querySelectorAll(".quick-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const prompt = chip.getAttribute("data-quick");
+        if (prompt) handleAskQuestion(prompt);
+      });
+    });
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const recognizer = new SpeechRecognition();
+      recognizer.lang = "en-IN";
+      recognizer.interimResults = false;
+
+      voiceBtn.addEventListener("click", () => {
+        try {
+          recognizer.start();
+          voiceBtn.classList.add("text-rose-400", "animate-pulse");
+          composerHint.textContent = "Listening... speak your question";
+        } catch (_) {
+          // Ignore if already active
+        }
+      });
+
+      recognizer.onresult = (event) => {
+        const spoken = event.results?.[0]?.[0]?.transcript || "";
+        if (spoken) {
+          questionInput.value = spoken;
+          questionInput.dispatchEvent(new Event("input"));
+        }
+      };
+
+      recognizer.onend = () => {
+        voiceBtn.classList.remove("text-rose-400", "animate-pulse");
+        composerHint.textContent = "Tap mic to speak • Enter to send";
+      };
+    } else {
+      voiceBtn.classList.add("opacity-40");
+      voiceBtn.title = "Voice input unavailable on this device";
+    }
+
+    renderProfileBadge();
+    updateComposerWordCount();
+    getActiveChat();
+    renderPreviousChatsList();
+    renderActiveChatFeed();
+  
+
+  const forgeLaunchCard = document.getElementById("forgeLaunchCard");
+  const forgeOverlay = document.getElementById("aetherforgeOverlay");
+  const forgeExitRoom = document.getElementById("forgeExitRoom");
+
+  forgeLaunchCard.addEventListener("click", () => {
+    forgeOverlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+  });
+
+  forgeExitRoom.addEventListener("click", () => {
+    forgeOverlay.classList.remove("open");
+    document.body.style.overflow = "";
+  });
+})();
+</script>
+
 </body>
 </html>
